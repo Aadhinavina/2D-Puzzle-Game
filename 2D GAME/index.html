@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>G1404: Siphon Mirror Couriers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" width="1280" height="720" aria-label="Siphon Mirror Couriers game canvas"></canvas>
+    <div id="ui" class="ui-layer">
+      <button id="gameLevelsBtn" class="game-levels-button hidden">Levels</button>
+      <section id="menu" class="panel menu-panel">
+        <div class="game-mark">G1404</div>
+        <h1>Siphon Mirror<br><span>Couriers</span></h1>
+        <p class="subtitle">Redirect the flow. Align the mirrors. Deliver the symbols.</p>
+        <button id="playBtn" class="primary">Play</button>
+        <button id="levelsBtn" class="secondary">Level Select</button>
+        <button id="instructionsBtn" class="secondary">Instructions</button>
+        <button id="soundBtn" class="icon-button" aria-label="Toggle sound">♪ On</button>
+      </section>
+
+      <section id="levelSelect" class="panel hidden">
+        <h2>Level Select</h2>
+        <div id="levelGrid" class="level-grid"></div>
+        <button id="levelBackBtn" class="secondary">Back</button>
+      </section>
+
+      <section id="instructions" class="panel hidden">
+        <h2>Courier Manual</h2>
+        <div class="instructions-grid">
+          <div><b>1. Select</b><br>Click a glowing container, then click connected nodes to build a route.</div>
+          <div><b>2. Mirror</b><br>Click a mirror to rotate it. The small arrow shows the courier's direction.</div>
+          <div><b>3. Activate</b><br>Press <kbd>Space</kbd> or Activate to siphon the courier through the route.</div>
+        </div>
+        <div class="controls"><kbd>↑↓←→</kbd> Navigate / Rotate &nbsp; <kbd>Space</kbd> Activate &nbsp; <kbd>R</kbd> Restart &nbsp; <kbd>Esc</kbd> Pause</div>
+        <button id="instructionsBackBtn" class="secondary">Back</button>
+      </section>
+
+      <section id="pausePanel" class="panel compact hidden">
+        <h2>Paused</h2>
+        <button id="resumeBtn" class="primary">Resume</button>
+        <button id="pauseRestartBtn" class="secondary">Restart Phase</button>
+        <button id="pauseMenuBtn" class="secondary">Main Menu</button>
+      </section>
+
+      <section id="phasePanel" class="panel phase-panel hidden">
+        <div id="phaseBadge" class="phase-badge">PHASE 1</div>
+        <h2 id="phaseTitle">Siphon Introduction</h2>
+        <p id="phaseObjective"></p>
+        <button id="phaseContinueBtn" class="primary">Continue</button>
+      </section>
+
+      <section id="levelPanel" class="panel compact hidden">
+        <h2 id="levelCompleteTitle">Level Complete</h2>
+        <p id="levelCompleteText"></p>
+        <button id="levelContinueBtn" class="primary">Next Level</button>
+      </section>
+
+      <section id="victoryPanel" class="panel compact hidden">
+        <div class="game-mark">G1404</div>
+        <h2>Courier Mastery</h2>
+        <p>All reflected symbols delivered.<br>The Siphon Mirror Courier network is restored.</p>
+        <button id="victoryBtn" class="primary">Main Menu</button>
+      </section>
+    </div>
+  </main>
+  <script src="mechanics.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
